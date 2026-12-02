@@ -1,1 +1,1 @@
-My Solutions to the 2024 Advent of Code Puzzles
+My Solutions to the Advent of Code Puzzles
