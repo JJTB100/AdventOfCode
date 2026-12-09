@@ -46,12 +46,12 @@ while queue:
     """
     
 
-def distanceTo2026(end):
+def distanceTo(start, end):
     if end not in nodes:
         return -1
 
-    queue = collections.deque([(2026, 0)])
-    visited = {2026}
+    queue = collections.deque([(start, 0)])
+    visited = {start}
 
     while queue:
         current, distance = queue.popleft()
@@ -64,12 +64,38 @@ def distanceTo2026(end):
                 queue.append((neighbor, distance + 1))
 
     return -1
+def distanceToEdge(start):
+    if start not in nodes:
+        return -1
+
+    queue = collections.deque([(start, 0)])
+    visited = {start}
+
+    while queue:
+        current, distance = queue.popleft()
+        if len(nodes.get(current, ())) == 3:
+            return distance
+
+        for neighbor in nodes.get(current, ()):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, distance + 1))
+
+    return -1
+distances = []
+for i in range(3):
+    target = i + 1
+    dist = distanceTo(2026, target)
+    distances.append(dist)
+print(f"Distances to 2026: {distances}")
+print(f"Distance to 2026-1538: {distanceTo(2026, 1538)}")
+
 
 distances = []
 for i in range(3):
     target = i + 1
-    dist = distanceTo2026(target)
+    dist = distanceTo(1538, target)
     distances.append(dist)
+print(f"Distances to 1538: {distances}")
 
-print(f"Distances: {distances}")
-
+print(distanceToEdge(2026))
