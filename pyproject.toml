@@ -1,0 +1,11 @@
+[project]
+dependencies = [
+    "pandas>=3.1.2",
+    "regex>=2026.12.8",
+    "sympy>=1.14.0",
+]
+description = "Add your description here"
+name = "adventofcode"
+readme = "README.md"
+requires-python = ">=3.14.2"
+version = "0.1.0"
